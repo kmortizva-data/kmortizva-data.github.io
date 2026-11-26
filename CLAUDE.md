@@ -247,7 +247,7 @@ project»: se quita uno sin tocar el resto.
 ## Republicación de los tres cursos (2026-11-06)
 
 Kevin: «Sí, publica», tras las fases 1 a 5 de Sílice y la fase 1 de Concentra y de Fuelle
-(lo publicado y falso). Commit `1f39d09`.
+(lo publicado y falso). Commit `ecc3c32` (era `1f39d09` antes de la reescritura del 2026-11-26).
 
 **El espejo no era espejo, y se arregló en `build.py`:**
 - `copytree` copiaba encima del espejo viejo, así que toda figura con huella cambiada se
@@ -308,8 +308,28 @@ Kevin: «Sí, publica», tras las fases 1 a 5 de Sílice y la fase 1 de Concentr
 - Lo que queda sin uso: el acento `gold` en el CSS y su par de contraste en
   `check_site.py`, y la regla del variograma levantado (`inline_figure`). Inofensivo.
 - La carpeta `Geoestadistica/` sigue en disco con su git local, sin tocar.
-- **Deploy colgado (2026-11-05)**: el deploy de `cd61c65` se quedó «in progress» en GitHub
+- **Deploy colgado (2026-11-05)**: el deploy de `9079fcc` (era `cd61c65`) se quedó «in progress» en GitHub
   («Timeout reached») y rechazó todos los siguientes («Please cancel … first»). Ni los
   commits vacíos ni re-run lo soltaron. Lo que funcionó: Settings → Pages → rama `None` →
   Save, y de vuelta a `master` / `(root)` → Save. El sitio cae un minuto; HTTPS se conserva.
   Ojo: sondear la API anónima de Actions cada 15 s agota el límite (60/h); vigilar la web.
+
+## Segunda reescritura del historial (2026-11-26)
+
+Kevin pidió bajar una página personal que vivía en una subcarpeta de este repositorio y que no
+era parte del portafolio, y después, con su sí explícito, borrarla también del historial.
+
+- **Qué se hizo:** `git filter-branch --index-filter` quitando esa carpeta sobre
+  `c744927..master`, con un `--commit-filter` que salta solo los cuatro commits que no tocaban
+  otra cosa. **No se usó `--prune-empty`** porque se habría llevado también los dos commits
+  vacíos de «Redeploy» del 2026-11-05, que no tenían nada que ver. De 61 commits quedaron 57;
+  `c744927` y todo lo anterior no se movió.
+- **La prueba:** el árbol de HEAD es el mismo objeto antes y después (`ce6c61cd`), y cada uno de
+  los ocho commits rehechos conserva autor, fechas, mensaje y árbol (menos la carpeta).
+- **Los identificadores cambiaron** desde el 2026-10-28. Viejo → nuevo: `76d19bb` → `15d4c18`,
+  `2959d95` → `a04e6ad`, `cd61c65` → `9079fcc`, `d38128d` → `9641e24`, `468dea5` → `cc6424c`,
+  `f742f74` → `78ba7b3`, `1f39d09` → `ecc3c32`, `31636e5` → `68dc689`.
+- **Lo que sigue igual que la primera vez:** GitHub guarda un tiempo los commits que dejan de
+  ser alcanzables. Cerrarlo del todo pide un ticket a su soporte, y eso es cosa de Kevin.
+- **Regla que deja:** este repositorio es público y solo lleva el portafolio. Una página
+  personal, aunque tenga clave, no se publica desde aquí.
